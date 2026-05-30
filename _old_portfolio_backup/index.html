@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashok Gangwar - Choose Your Path</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="choice-page">
+    <div class="split-container">
+        <!-- Left Panel: Creative -->
+        <div class="panel left-panel" data-link="creative.html">
+            <div class="video-bg">
+                <video autoplay muted loop playsinline>
+                    <source src="https://cdn.coverr.co/videos/coverr-golden-hour-sunset-over-ocean-waves-8903/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+            <div class="panel-content">
+                <h1 class="panel-title">CREATIVE</h1>
+                <p class="panel-subtitle">Stories. Poems. Visual Memory.</p>
+                <button class="enter-btn" onclick="navigateTo('creative.html')">Enter Creative World</button>
+            </div>
+        </div>
+
+        <!-- Right Panel: Professional -->
+        <div class="panel right-panel" data-link="professional.html">
+            <div class="code-bg">
+                <canvas id="codeCanvas"></canvas>
+            </div>
+            <div class="panel-content">
+                <h1 class="panel-title">PROFESSIONAL</h1>
+                <p class="panel-subtitle">Code. Systems. Discipline.</p>
+                <button class="enter-btn" onclick="navigateTo('professional.html')">Enter Professional World</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

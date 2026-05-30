@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashok Gangwar - Creative World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="creative-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">Ashok Gangwar</div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#videos">Visual Stories</a>
+            <a href="#poetry">Poetry</a>
+            <a href="#about">About</a>
+            <a href="professional.html" class="nav-switch">Go Professional →</a>
+        </div>
+        <div class="burger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-creative">
+        <div class="hero-overlay"></div>
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="https://cdn.coverr.co/videos/coverr-person-filming-a-sunset-6604/1080p.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content fade-in">
+            <h1>Where Stories Come Alive</h1>
+            <p>A cinematic journey through words, frames, and memories</p>
+        </div>
+    </section>
+
+    <!-- Visual Stories Grid -->
+    <section id="videos" class="video-grid-section">
+        <h2 class="section-title scroll-reveal">Visual Stories</h2>
+        <div class="video-grid">
+            <div class="video-card scroll-reveal">
+                <div class="video-thumbnail">
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600" alt="Filmmaking">
+                    <div class="play-overlay">▶</div>
+                </div>
+                <h3>Award-Winning Filmmaking</h3>
+                <p>Winner of Best Filmmaking Competition at LMNIIT Jaipur</p>
+            </div>
+            <div class="video-card scroll-reveal">
+                <div class="video-thumbnail">
+                    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600" alt="Cultural Events">
+                    <div class="play-overlay">▶</div>
+                </div>
+                <h3>Cultural Chronicles</h3>
+                <p>Best Cultural Award winner representing KIET at international events</p>
+            </div>
+            <div class="video-card scroll-reveal">
+                <div class="video-thumbnail">
+                    <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600" alt="Movie Society">
+                    <div class="play-overlay">▶</div>
+                </div>
+                <h3>Cinema & Beyond</h3>
+                <p>Active contributor to movie ideation, screening, and content creation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Poetry Carousel -->
+    <section id="poetry" class="poetry-section">
+        <h2 class="section-title scroll-reveal">Words That Breathe</h2>
+        <div class="carousel-container">
+            <button class="carousel-btn prev" onclick="moveCarousel(-1)">‹</button>
+            <div class="poetry-carousel">
+                <div class="poem-card active">
+                    <div class="poem-content">
+                        <h3>Between Frames</h3>
+                        <p class="poem-text">
+                            In the silence of the lens,<br>
+                            Where light meets shadow's dance,<br>
+                            I capture fleeting moments,<br>
+                            Giving eternity a chance.
+                        </p>
+                    </div>
+                </div>
+                <div class="poem-card">
+                    <div class="poem-content">
+                        <h3>The Director's Vision</h3>
+                        <p class="poem-text">
+                            Every scene tells a story,<br>
+                            Every frame holds a dream,<br>
+                            In this world of cinema,<br>
+                            Nothing's quite as it seems.
+                        </p>
+                    </div>
+                </div>
+                <div class="poem-card">
+                    <div class="poem-content">
+                        <h3>Cultural Threads</h3>
+                        <p class="poem-text">
+                            From Rwanda to India's heart,<br>
+                            Stories bridge every divide,<br>
+                            In art and culture we find,<br>
+                            Humanity's truest pride.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn next" onclick="moveCarousel(1)">›</button>
+        </div>
+        <div class="carousel-dots">
+            <span class="dot active" onclick="jumpToSlide(0)"></span>
+            <span class="dot" onclick="jumpToSlide(1)"></span>
+            <span class="dot" onclick="jumpToSlide(2)"></span>
+        </div>
+    </section>
+
+    <!-- Instagram Insights -->
+    <section class="insights-section">
+        <h2 class="section-title scroll-reveal">Creative Highlights</h2>
+        <div class="insights-grid">
+            <div class="insight-card scroll-reveal">
+                <div class="insight-icon">🎬</div>
+                <h3>Filmmaking Excellence</h3>
+                <p>Best Filmmaking Competition Winner</p>
+            </div>
+            <div class="insight-card scroll-reveal">
+                <div class="insight-icon">🏆</div>
+                <h3>Cultural Recognition</h3>
+                <p>Best Cultural Award (Male) 2024-25</p>
+            </div>
+            <div class="insight-card scroll-reveal">
+                <div class="insight-icon">🌍</div>
+                <h3>International Presence</h3>
+                <p>Embassy of Rwanda Representative</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Story -->
+    <section id="about" class="about-section scroll-reveal">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="assets/IMG_2144.JPG" alt="Ashok Gangwar">
+            </div>
+            <div class="about-text">
+                <h2>The Storyteller Behind the Lens</h2>
+                <p>I'm Ashok Gangwar, a B.Tech Computer Science student at KIET Group of Institutions with a passion that extends far beyond code. As the winner of the Best Filmmaking Competition at LMNIIT Jaipur and recipient of the Best Cultural Award (Male) 2024-25, I believe in the power of visual storytelling to connect hearts and minds.</p>
+                <p>My creative journey has taken me from college screening rooms to the international stage at the Embassy of Rwanda for Kwibuka 31, where I represented my institution with pride. As an active member of the Movie Society, I contribute to ideation, screening, and film content creation, constantly exploring new ways to tell meaningful stories.</p>
+                <p>For me, creativity isn't just a hobby—it's a way of seeing the world through frames of possibility, where every moment holds a story waiting to be told.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Links Bar -->
+    <section class="social-section">
+        <h3>Connect With Me</h3>
+        <div class="social-links">
+            <a href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" class="social-link">Instagram</a>
+            <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" class="social-link">YouTube</a>
+            <a href="https://twitter.com/YOUR_TWITTER" target="_blank" class="social-link">Twitter</a>
+            <a href="mailto:gangwarashok09@gmail.com" class="social-link">Email</a>
+        </div>
+    </section>
+
+    <!-- Leave a Trace -->
+    <section class="trace-section">
+        <h2>Leave a Trace</h2>
+        <p>Share your thoughts or let's create something beautiful together</p>
+        <div class="trace-buttons">
+            <button class="trace-btn" onclick="window.open('https://forms.gle/YOUR_FORM_ID_1', '_blank')">
+                I'm Inspired
+            </button>
+            <button class="trace-btn" onclick="window.open('https://forms.gle/YOUR_FORM_ID_2', '_blank')">
+                Just Curious
+            </button>
+            <button class="trace-btn" onclick="window.open('https://forms.gle/YOUR_FORM_ID_3', '_blank')">
+                Let's Collaborate
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Ashok Gangwar. Crafted with creativity and code.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
