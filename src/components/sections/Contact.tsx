@@ -8,7 +8,7 @@ import ResumeDropdown from "../ui/ResumeDropdown";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const emailAddress = "ashok.gangwar.work@gmail.com";
+  const emailAddress = "gangwarashok09@gmail.com";
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(emailAddress);
@@ -107,7 +107,7 @@ export default function Contact() {
             {/* LinkedIn */}
             <MagneticButton>
               <a
-                href="https://linkedin.com/in/ashok-gangwar" // Professional looking placeholder link
+                href="https://www.linkedin.com/in/gangwarashok"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-full font-display font-bold text-sm bg-[#080808]/80 border border-white/5 text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2 cursor-pointer transition-colors duration-300"
@@ -131,10 +131,10 @@ export default function Contact() {
           </div>
 
           <div className="flex items-center gap-6 text-[10px] font-mono text-slate-500">
-            <a href="https://github.com/ashok-gangwar" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
+            <a href="https://github.com/ashycoding" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
               <Github className="w-3.5 h-3.5" /> GITHUB
             </a>
-            <a href="https://linkedin.com/in/ashok-gangwar" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
+            <a href="https://www.linkedin.com/in/gangwarashok" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
               <Linkedin className="w-3.5 h-3.5" /> LINKEDIN
             </a>
           </div>
