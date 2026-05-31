@@ -122,15 +122,25 @@ export default function About() {
               {/* Card 1: Problem Solving */}
               <motion.div
                 variants={itemVariants}
-                className="glass-panel p-5 rounded-xl border border-white/5 hover:border-cyber-purple/30 transition-all duration-300 group"
+                className="glass-panel p-5 rounded-xl border border-white/5 hover:border-cyber-purple/30 transition-all duration-300 group cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-lg bg-cyber-purple/10 flex items-center justify-center mb-3 border border-cyber-purple/20 group-hover:bg-cyber-purple/20 transition-colors">
-                  <Compass className="w-4 h-4 text-cyber-purple" />
-                </div>
-                <h4 className="font-display font-bold text-sm text-slate-200 mb-1.5">Algorithmic Reasoning</h4>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Active problem solver with 350+ LeetCode milestones. Deep focus on data structures, complexity analysis, and mathematical logic.
-                </p>
+                <a
+                  href="https://leetcode.com/u/ashok_codes/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full h-full"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-cyber-purple/10 flex items-center justify-center mb-3 border border-cyber-purple/20 group-hover:bg-cyber-purple/20 transition-colors">
+                    <Compass className="w-4 h-4 text-cyber-purple" />
+                  </div>
+                  <h4 className="font-display font-bold text-sm text-slate-200 mb-1.5 flex items-center gap-1">
+                    Algorithmic Reasoning
+                    <span className="text-[9px] font-mono text-cyber-purple opacity-0 group-hover:opacity-100 transition-opacity duration-300">LINK_</span>
+                  </h4>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Active problem solver with 350+ LeetCode milestones. Deep focus on data structures, complexity analysis, and mathematical logic.
+                  </p>
+                </a>
               </motion.div>
 
               {/* Card 2: Continuous Learning */}

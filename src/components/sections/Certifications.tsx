@@ -10,6 +10,7 @@ interface Certificate {
   date: string;
   idCode: string;
   glowColor: string;
+  verifyUrl: string;
 }
 
 export default function Certifications() {
@@ -19,42 +20,48 @@ export default function Certifications() {
       issuer: "Amazon Web Services (AWS)",
       date: "2026",
       idCode: "AWS-DEA-ASSOCIATE",
-      glowColor: "#06b6d4" // Blue
+      glowColor: "#06b6d4", // Blue
+      verifyUrl: "https://cp.certmetrics.com/amazon/en/public/verify/credential/94c40d45a53f41b1870feac93aff49d4"
     },
     {
       title: "AWS Certified Cloud Practitioner",
       issuer: "Amazon Web Services (AWS)",
       date: "2025",
       idCode: "AWS-CCP-PRACTITIONER",
-      glowColor: "#8b5cf6" // Purple
+      glowColor: "#8b5cf6", // Purple
+      verifyUrl: "https://cp.certmetrics.com/amazon/en/public/verify/credential/5d1921fdb09d4a9184401a774443d093"
     },
     {
       title: "Tata Data Visualization Virtual Experience",
       issuer: "Tata Group // Forage",
       date: "2025",
       idCode: "TATA-DV-FORAGE",
-      glowColor: "#d946ef" // Pink
+      glowColor: "#d946ef", // Pink
+      verifyUrl: "https://drive.google.com/file/d/1yPSfScnpDlhzztMewzhCzIQq62WeMG8S/view"
     },
     {
       title: "Deloitte Data Analytics Virtual Experience",
       issuer: "Deloitte // Forage",
       date: "2025",
       idCode: "DELOITTE-DA-FORAGE",
-      glowColor: "#06b6d4" // Blue
+      glowColor: "#06b6d4", // Blue
+      verifyUrl: "https://drive.google.com/file/d/1LP7FH2iKCd0sBCSYS7EXGXjlWgwirK--/view"
     },
     {
       title: "Java Developer Intern Credentials",
       issuer: "Codec Technologies",
       date: "2025",
       idCode: "CODEC-TECH-JAVA",
-      glowColor: "#8b5cf6" // Purple
+      glowColor: "#8b5cf6", // Purple
+      verifyUrl: "https://drive.google.com/file/d/1iC8ehk9RMSlq1--4mEsoWAngI8P95N0z/view"
     },
     {
       title: "ER Modeling & NoSQL Database Systems",
       issuer: "Infosys Springboard",
       date: "2024",
       idCode: "INFOSYS-SPRINGBOARD-ER",
-      glowColor: "#d946ef" // Pink
+      glowColor: "#d946ef", // Pink
+      verifyUrl: "https://drive.google.com/drive/folders/1X1NgmONgLsssZg9qCvOg0WWOPAsW0eP8"
     }
   ];
 
@@ -107,7 +114,9 @@ export default function Certifications() {
                 
                 <MagneticButton>
                   <a
-                    href="#"
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-8 h-8 rounded-full bg-white/5 border border-white/5 hover:border-white/15 flex items-center justify-center text-slate-500 hover:text-white transition-colors"
                     title="Verify Credential"
                   >

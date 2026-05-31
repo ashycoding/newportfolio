@@ -24,8 +24,8 @@ export default function Projects() {
       image: "/projects/ecommerce_analytics.png",
       tags: ["Python", "Pandas", "Scikit-Learn", "Tableau", "EDA"],
       metrics: { name: "Conversion Delta", value: "+24.5%" },
-      demoUrl: "#",
-      githubUrl: "#"
+      demoUrl: "",
+      githubUrl: "https://github.com/ashycoding/ecommerce-customer-analytics"
     },
     {
       id: 2,
@@ -34,8 +34,8 @@ export default function Projects() {
       image: "/projects/movie_recommender.png",
       tags: ["Python", "Collaborative Filtering", "Flask", "MongoDB", "React"],
       metrics: { name: "Model Accuracy", value: "94.2%" },
-      demoUrl: "#",
-      githubUrl: "#"
+      demoUrl: "",
+      githubUrl: "https://github.com/ashycoding/movie-recommendation-system"
     },
     {
       id: 3,
@@ -44,8 +44,8 @@ export default function Projects() {
       image: "/projects/stock_dashboard.png",
       tags: ["Python", "Pandas", "Streamlit", "YFinance", "Plotly"],
       metrics: { name: "Telemetry Latency", value: "100ms" },
-      demoUrl: "#",
-      githubUrl: "#"
+      demoUrl: "",
+      githubUrl: "https://github.com/ashycoding/real-time-stock-analysis-dashboard"
     },
     {
       id: 4,
@@ -54,8 +54,8 @@ export default function Projects() {
       image: "/projects/complaint_system.png",
       tags: ["Java", "Spring Boot", "React", "MySQL", "Hibernate"],
       metrics: { name: "Auto-Route Rate", value: "98.7%" },
-      demoUrl: "#",
-      githubUrl: "#"
+      demoUrl: "https://smart-complaint-management-system-livid.vercel.app/",
+      githubUrl: "https://github.com/ashycoding/real-time-stock-analysis-dashboard"
     },
     {
       id: 5,
@@ -64,8 +64,8 @@ export default function Projects() {
       image: "/projects/stock_trading.png",
       tags: ["Java", "Spring Boot", "MySQL", "Thymeleaf", "RDBMS"],
       metrics: { name: "Mock Transactions", value: "50k+" },
-      demoUrl: "#",
-      githubUrl: "#"
+      demoUrl: "https://6a0e164483ec71b176ec289a--stocktradingapps.netlify.app/login",
+      githubUrl: "https://github.com/ashycoding/smartbridge-stock-app"
     },
     {
       id: 6,
@@ -74,8 +74,8 @@ export default function Projects() {
       image: "/projects/expense_tracker.png",
       tags: ["Java", "Spring Boot", "React", "MongoDB", "ChartJS"],
       metrics: { name: "Budget Compliance", value: "92%" },
-      demoUrl: "#",
-      githubUrl: "#"
+      demoUrl: "",
+      githubUrl: "https://github.com/ashycoding/Expense-Tracker-Application"
     }
   ];
 
@@ -169,6 +169,8 @@ export default function Projects() {
                       <MagneticButton>
                         <a
                           href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="w-8 h-8 rounded-full bg-white/5 border border-white/5 hover:border-white/10 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
                           title="View Source on GitHub"
                         >
@@ -176,15 +178,26 @@ export default function Projects() {
                         </a>
                       </MagneticButton>
 
-                      <MagneticButton>
-                        <a
-                          href={project.demoUrl}
-                          className="w-8 h-8 rounded-full bg-white/5 border border-white/5 hover:border-white/10 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
-                          title="Launch Live Application"
+                      {project.demoUrl ? (
+                        <MagneticButton>
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-8 h-8 rounded-full bg-white/5 border border-white/5 hover:border-white/10 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+                            title="Launch Live Application"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        </MagneticButton>
+                      ) : (
+                        <div
+                          className="w-8 h-8 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-slate-600 cursor-not-allowed opacity-50"
+                          title="No Live Demo Available"
                         >
                           <ExternalLink className="w-4 h-4" />
-                        </a>
-                      </MagneticButton>
+                        </div>
+                      )}
                     </div>
                   </div>
 

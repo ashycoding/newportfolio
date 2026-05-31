@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "../ui/MagneticButton";
 import HologramSphere from "../ui/HologramSphere";
-import ResumeDropdown from "../ui/ResumeDropdown";
-import { ArrowRight, Download, Terminal, ChevronDown } from "lucide-react";
+import { ArrowRight, Terminal, ChevronDown, Database } from "lucide-react";
 
 const roles = [
   "Software Engineer",
@@ -127,8 +126,33 @@ export default function Hero() {
               </button>
             </MagneticButton>
 
-            {/* View Resume Dropdown */}
-            <ResumeDropdown label="View Resume" align="left" />
+            {/* SDE Resume */}
+            <MagneticButton>
+              <a
+                href="/Ashok_Gangwar_SDE_Resume.pdf"
+                download="Ashok_Gangwar_SDE_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 rounded-full font-display font-bold text-sm bg-slate-900/80 border border-slate-800 text-slate-200 hover:text-white hover:bg-slate-800 hover:border-cyber-purple/40 flex items-center gap-2 cursor-pointer transition-all duration-300 select-none shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_15px_rgba(139,92,246,0.2)]"
+              >
+                SDE Resume
+                <Terminal className="w-4 h-4 text-cyber-purple" />
+              </a>
+            </MagneticButton>
+
+            {/* Data Analyst Resume */}
+            <MagneticButton>
+              <a
+                href="/Ashok_Gangwar_Data_Resume.pdf"
+                download="Ashok_Gangwar_Data_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 rounded-full font-display font-bold text-sm bg-slate-900/80 border border-slate-800 text-slate-200 hover:text-white hover:bg-slate-800 hover:border-cyber-pink/40 flex items-center gap-2 cursor-pointer transition-all duration-300 select-none shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_15px_rgba(236,72,153,0.2)]"
+              >
+                Data Resume
+                <Database className="w-4 h-4 text-cyber-pink" />
+              </a>
+            </MagneticButton>
 
             {/* Contact Me */}
             <MagneticButton>

@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Github, Download, Copy, Check, Sparkles } from "lucide-react";
+import { Mail, Linkedin, Github, Copy, Check, Sparkles, Database, Terminal, Code2 } from "lucide-react";
 import MagneticButton from "../ui/MagneticButton";
-import ResumeDropdown from "../ui/ResumeDropdown";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -101,13 +100,38 @@ export default function Contact() {
               </a>
             </MagneticButton>
 
-            {/* Download Resume Dropdown */}
-            <ResumeDropdown label="Download Resume" align="center" />
+            {/* SDE Resume */}
+            <MagneticButton>
+              <a
+                href="/Ashok_Gangwar_SDE_Resume.pdf"
+                download="Ashok_Gangwar_SDE_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 rounded-full font-display font-bold text-sm bg-[#080808]/80 border border-white/5 text-slate-300 hover:text-white hover:bg-white/5 hover:border-cyber-purple/40 flex items-center gap-2 cursor-pointer transition-colors duration-300"
+              >
+                SDE Resume
+                <Terminal className="w-4 h-4 text-cyber-purple" />
+              </a>
+            </MagneticButton>
+
+            {/* Data Analyst Resume */}
+            <MagneticButton>
+              <a
+                href="/Ashok_Gangwar_Data_Resume.pdf"
+                download="Ashok_Gangwar_Data_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 rounded-full font-display font-bold text-sm bg-[#080808]/80 border border-white/5 text-slate-300 hover:text-white hover:bg-white/5 hover:border-cyber-pink/40 flex items-center gap-2 cursor-pointer transition-colors duration-300"
+              >
+                Data Resume
+                <Database className="w-4 h-4 text-cyber-pink" />
+              </a>
+            </MagneticButton>
 
             {/* LinkedIn */}
             <MagneticButton>
               <a
-                href="https://www.linkedin.com/in/gangwarashok"
+                href="https://www.linkedin.com/in/gangwarashok/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-full font-display font-bold text-sm bg-[#080808]/80 border border-white/5 text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2 cursor-pointer transition-colors duration-300"
@@ -134,8 +158,11 @@ export default function Contact() {
             <a href="https://github.com/ashycoding" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
               <Github className="w-3.5 h-3.5" /> GITHUB
             </a>
-            <a href="https://www.linkedin.com/in/gangwarashok" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
+            <a href="https://www.linkedin.com/in/gangwarashok/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
               <Linkedin className="w-3.5 h-3.5" /> LINKEDIN
+            </a>
+            <a href="https://leetcode.com/u/ashok_codes/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
+              <Code2 className="w-3.5 h-3.5" /> LEETCODE
             </a>
           </div>
 
