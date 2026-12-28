@@ -8,9 +8,9 @@ const stats = [
 ];
 
 const skills = [
-  { group: "Languages", items: "Java, Python, JavaScript, SQL" },
-  { group: "Full-Stack", items: "React, Next.js, Spring Boot, Node.js, Express, Tailwind CSS" },
-  { group: "Databases", items: "MongoDB, MySQL, Firebase, H2" },
+  { group: "Languages", items: "Java, Python, JavaScript, SQL, PL/SQL" },
+  { group: "Full-Stack", items: "React, Next.js, Spring Boot, Node.js, Express" },
+  { group: "Databases", items: "MongoDB, MySQL, Cypher (Neo4j)" },
   { group: "Data & ML", items: "Pandas, NumPy, Scikit-Learn, Power BI, Tableau, EDA" },
   { group: "Cloud & Tools", items: "AWS, Docker, Git, GitHub, Postman" },
 ];
