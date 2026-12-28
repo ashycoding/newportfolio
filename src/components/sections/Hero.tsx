@@ -58,19 +58,19 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="animate-fade-up-2 group relative w-full max-w-[300px] sm:max-w-[340px] shrink-0">
+        <div className="animate-fade-up-2 group relative w-full max-w-[260px] sm:max-w-[290px] shrink-0">
           {/* Subtle ambient glow behind the marble reflection portrait */}
           <div
             aria-hidden="true"
             className="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-amber-500/[0.07] via-transparent to-zinc-300/[0.08] blur-2xl opacity-70 group-hover:opacity-100 transition-opacity duration-500"
           />
-          <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-zinc-900 border border-white/[0.1] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
+          <div className="relative aspect-[6/7] w-full rounded-2xl overflow-hidden bg-zinc-900 border border-white/[0.1] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
             <Image
               src="/assets/profile.jpeg"
               alt="Ashok Gangwar"
               fill
               priority
-              sizes="(max-width: 640px) 300px, 340px"
+              sizes="(max-width: 640px) 260px, 290px"
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
             <div
