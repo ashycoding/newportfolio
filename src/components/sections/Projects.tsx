@@ -3,12 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Github } from "lucide-react";
+import Reveal from "@/components/ui/Reveal";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 type Category = "all" | "fullstack" | "data";
 
 interface Project {
   title: string;
-  tagline: string;
   description: string;
   image: string;
   category: "fullstack" | "data";
@@ -21,7 +22,6 @@ interface Project {
 const projects: Project[] = [
   {
     title: "CampusResolve",
-    tagline: "University Grievance Management Platform",
     description:
       "MERN platform with RBAC for Students, Officers, and Admins, tracking IDs, a 7-stage status workflow, comment threads, Zod validation, and automated API tests.",
     image: "/projects/campusresolve.png",
@@ -33,7 +33,6 @@ const projects: Project[] = [
   },
   {
     title: "ExpenseFlow",
-    tagline: "Personal Expense & Budget Tracker",
     description:
       "Java 21 & Spring Boot 3.5 app with BigDecimal accounting, monthly category budgets, Chart.js analytics, formula-safe CSV export, dark mode, and Docker deployment.",
     image: "/projects/expenseflow.png",
@@ -45,7 +44,6 @@ const projects: Project[] = [
   },
   {
     title: "TradeX",
-    tagline: "Paper Stock Trading & Portfolio Analytics",
     description:
       "MERN trading simulator with ₹100,000 virtual cash, weighted average cost P/L, 30-day OHLC candlesticks, trade history, AI trend signals, and streamed PDF reports.",
     image: "/projects/tradex.png",
@@ -57,7 +55,6 @@ const projects: Project[] = [
   },
   {
     title: "E-Commerce Customer Behavior Analytics",
-    tagline: "Cohort Segmentation & Conversion Pipeline",
     description:
       "Analytics pipeline mapping shopping logs and clustering buyer cohorts to surface retention patterns and conversion drivers.",
     image: "/projects/ecommerce_analytics.png",
@@ -67,7 +64,6 @@ const projects: Project[] = [
   },
   {
     title: "Hybrid Movie Recommendation System",
-    tagline: "Collaborative & Content-Based Filtering",
     description:
       "Recommendation engine combining collaborative and content-based filtering served through a Flask API and React interface.",
     image: "/projects/movie_recommender.png",
@@ -77,7 +73,6 @@ const projects: Project[] = [
   },
   {
     title: "Stock Market Analysis Dashboard",
-    tagline: "Interactive Equity Telemetry",
     description:
       "Streamlit dashboard tracking historical equity prices, moving averages, and volatility bands with interactive Plotly charts.",
     image: "/projects/stock_dashboard.png",
@@ -100,96 +95,103 @@ export default function Projects() {
     filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="max-w-5xl mx-auto px-6 py-20 border-t border-zinc-800/80">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-        <div>
-          <h2 className="text-2xl font-medium tracking-[-0.02em] text-white">
-            Projects
-          </h2>
-          <p className="mt-1.5 text-sm text-zinc-400">
-            Selected full-stack deployments and data analytics builds.
-          </p>
+    <section id="projects" className="max-w-5xl mx-auto px-6 py-20 border-t border-zinc-800/70">
+      <Reveal>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+          <div>
+            <h2 className="text-2xl font-medium tracking-[-0.02em] text-white">
+              Projects
+            </h2>
+            <p className="mt-1.5 text-sm text-zinc-400">
+              Selected full-stack deployments and data analytics builds.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-5">
+            {tabs.map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilter(tab.id)}
+                  className={`text-sm pb-1 transition-all duration-200 cursor-pointer border-b ${
+                    active
+                      ? "text-white border-white font-medium"
+                      : "text-zinc-500 border-transparent hover:text-zinc-300"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
+      </Reveal>
 
-        <div className="flex items-center gap-5">
-          {tabs.map((tab) => {
-            const active = filter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setFilter(tab.id)}
-                className={`text-sm pb-1 transition-colors cursor-pointer border-b ${
-                  active
-                    ? "text-white border-white font-medium"
-                    : "text-zinc-500 border-transparent hover:text-zinc-300"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
-        {visible.map((project) => (
-          <article key={project.title} className="group flex flex-col">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-zinc-900 border border-zinc-800/80">
-              <Image
-                src={project.image}
-                alt={`${project.title} preview`}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-300 ease-out"
-              />
-            </div>
-
-            <div className="pt-4 flex-1 flex flex-col">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-medium text-white tracking-tight">
-                  {project.title}
-                </h3>
-                {project.live && (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 shrink-0">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Live
-                  </span>
-                )}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {visible.map((project, idx) => (
+          <Reveal key={project.title} delay={(idx % 3) * 70} className="h-full">
+            <SpotlightCard className="group h-full">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-zinc-900 border border-white/[0.06]">
+                <Image
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
               </div>
 
-              <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
-                {project.description}
-              </p>
+              <div className="pt-4 flex-1 flex flex-col">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-medium text-white tracking-tight">
+                    {project.title}
+                  </h3>
+                  {project.live && (
+                    <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 shrink-0">
+                      <span className="relative flex h-1.5 w-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                      </span>
+                      Live
+                    </span>
+                  )}
+                </div>
 
-              <p className="mt-3 text-xs font-mono text-zinc-500">
-                {project.stack}
-              </p>
+                <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                  {project.description}
+                </p>
 
-              <div className="mt-auto pt-4 flex items-center gap-5 text-sm">
-                {project.demoUrl && (
+                <p className="mt-3 text-xs font-mono text-zinc-500">
+                  {project.stack}
+                </p>
+
+                <div className="mt-auto pt-4 flex items-center gap-5 text-sm border-t border-white/[0.05]">
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/link inline-flex items-center gap-1 text-white hover:text-zinc-300 transition-colors font-medium"
+                    >
+                      Live demo
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                    </a>
+                  )}
                   <a
-                    href={project.demoUrl}
+                    href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-white hover:text-zinc-300 transition-colors font-medium"
+                    className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
                   >
-                    Live demo
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <Github className="w-3.5 h-3.5" />
+                    Code
                   </a>
-                )}
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                  Code
-                </a>
+                </div>
               </div>
-            </div>
-          </article>
+            </SpotlightCard>
+          </Reveal>
         ))}
       </div>
     </section>

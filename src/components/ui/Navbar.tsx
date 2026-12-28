@@ -24,10 +24,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-[#09090b]/85 backdrop-blur-md border-b border-zinc-800/80"
-          : "bg-[#09090b] border-b border-transparent"
+          ? "bg-[#09090b]/80 backdrop-blur-xl border-b border-zinc-800/80"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -43,7 +43,7 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-zinc-400 hover:text-white transition-colors"
+              className="nav-link text-sm text-zinc-400 hover:text-white transition-colors"
             >
               {item.label}
             </a>
@@ -54,20 +54,20 @@ export default function Navbar() {
           type="button"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           onClick={() => setMobileOpen((v) => !v)}
-          className="md:hidden inline-flex items-center justify-center h-9 w-9 text-zinc-300 hover:text-white"
+          className="md:hidden inline-flex items-center justify-center h-9 w-9 text-zinc-300 hover:text-white transition-colors"
         >
           {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <nav className="md:hidden border-b border-zinc-800 bg-[#09090b] px-6 pb-4 flex flex-col gap-1">
+        <nav className="md:hidden border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur-xl px-6 pb-4 flex flex-col gap-1">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="py-2.5 text-sm text-zinc-300 hover:text-white border-b border-zinc-900 last:border-b-0"
+              className="py-2.5 text-sm text-zinc-300 hover:text-white border-b border-zinc-900 last:border-b-0 transition-colors"
             >
               {item.label}
             </a>
